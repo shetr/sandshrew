@@ -147,7 +147,7 @@ fn setup(
     let img_handle = images.add(img);
 
     // camera
-    commands.spawn(Camera2dBundle::default());
+    commands.spawn((Camera2d::default(), Msaa::Off));
 
     let out_tex_size = 4*img_size;
 
