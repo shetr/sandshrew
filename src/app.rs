@@ -174,7 +174,7 @@ fn setup(
     // camera
     commands.spawn((Camera2d::default(), Msaa::Off));
 
-    let out_tex_size = 4*img_size;
+    let out_tex_size = 3*img_size;
 
     commands.spawn(FpsDisplayTimer { timer: Timer::from_seconds(
         0.25,
