@@ -3,7 +3,6 @@ use std::collections::HashSet;
 use bevy::prelude::*;
 use enum_map::EnumMap;
 
-use rand::prelude::*;
 use crate::ui::BrushType;
 use crate::utils::*;
 use crate::cell::*;

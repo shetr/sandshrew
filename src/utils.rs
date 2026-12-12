@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 use bevy::{color::palettes::css::{BLACK, WHITE}, prelude::*};
 use std::{mem::swap, ops::{Index, IndexMut}};
 
@@ -322,7 +324,7 @@ pub fn triangle_area(pos1: Vec2, pos2: Vec2, pos3: Vec2) -> f32 {
 pub fn circle_arc_area(c_origin: Vec2, c_radius: f32, l_pos1: Vec2, l_pos2: Vec2) -> f32 {
     let dir1 = l_pos1 - c_origin;
     let dir2 = l_pos2 - c_origin;
-    let angle = dir1.angle_between(dir2).abs();
+    let angle = dir1.angle_to(dir2).abs();
     angle * c_radius * c_radius
 }
 

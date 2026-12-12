@@ -134,9 +134,10 @@ fn setup(
 
     commands.insert_resource(IconImage {handle: icon_handle});
 
-    let img_size = 200u32;
     #[cfg(debug_assertions)]
     let img_size = 128u32;
+    #[cfg(not(debug_assertions))]
+    let img_size = 200u32;
 
     let img_data = vec![255u8; (img_size*img_size*4) as usize];
     let mut img = Image::new(

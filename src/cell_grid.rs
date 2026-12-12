@@ -261,14 +261,6 @@ impl CellGrid
         self.cell_properties[left].density < self.cell_properties[right].density
     }
 
-    fn left_has_lower_density(&self, left: CellType, right: CellType) -> bool {
-        self.cell_properties[left].density < self.cell_properties[right].density
-    }
-
-    fn left_has_greather_density(&self, left: CellType, right: CellType) -> bool {
-        self.cell_properties[left].density > self.cell_properties[right].density
-    }
-
     fn rand_fallthrough(&self, pos: IVec2) -> bool {
         rand::rng().random::<f32>() < self.cell_properties[self.cells[pos].cell_type].fallthroug_prob
     }

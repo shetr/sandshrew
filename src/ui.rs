@@ -78,31 +78,35 @@ pub enum BrushType
     LineSharp,
 }
 
-pub const TEXT_LIGHT: Color = Color::rgb(0.88235, 0.88235, 0.88235);
-pub const TEXT_DIMM: Color = Color::rgb(0.77843, 0.77843, 0.77843);
+pub const TEXT_LIGHT: Color = Color::srgb(0.88235, 0.88235, 0.88235);
+pub const TEXT_DIMM: Color = Color::srgb(0.77843, 0.77843, 0.77843);
 
 pub const TEXT_FONT: &str = "fonts/RetroGaming.ttf";
 
-pub const MAIN_BACKGROUND_COLOR: Color = Color::rgb(0.1216, 0.1216, 0.1216);
-pub const SECTION_BACKGROUND_COLOR: Color = Color::rgb(0.07059, 0.07059, 0.07059);
+pub const MAIN_BACKGROUND_COLOR: Color = Color::srgb(0.1216, 0.1216, 0.1216);
+pub const SECTION_BACKGROUND_COLOR: Color = Color::srgb(0.07059, 0.07059, 0.07059);
 pub const SUBSECTION_BACKGROUND_COLOR: Color = MAIN_BACKGROUND_COLOR;
 
 pub const BASIC_BUTTON_BACKGROUND_COLOR: Color = SECTION_BACKGROUND_COLOR;
-pub const BASIC_BUTTON_BORDER_COLOR: Color = Color::rgb(0.2, 0.2, 0.2);
+pub const BASIC_BUTTON_BORDER_COLOR: Color = Color::srgb(0.2, 0.2, 0.2);
 pub const BASIC_BUTTON_TEXT_COLOR: Color = TEXT_DIMM;
 
-pub const BASIC_BUTTON_HOVER_BACKGROUND_COLOR: Color = Color::rgb(0.1058, 0.1058, 0.1058);
-pub const BASIC_BUTTON_HOVER_BORDER_COLOR: Color = Color::rgb(0.5, 0.5, 0.5);
+pub const BASIC_BUTTON_HOVER_BACKGROUND_COLOR: Color = Color::srgb(0.1058, 0.1058, 0.1058);
+pub const BASIC_BUTTON_HOVER_BORDER_COLOR: Color = Color::srgb(0.5, 0.5, 0.5);
+#[allow(dead_code)]
 pub const BASIC_BUTTON_HOVER_TEXT_COLOR: Color = TEXT_LIGHT;
 
-pub const BASIC_BUTTON_SELECTED_BACKGROUND_COLOR: Color = Color::rgb(0.15, 0.15, 0.15);
-pub const BASIC_BUTTON_SELECTED_BORDER_COLOR: Color = Color::rgb(0.8, 0.8, 0.8);
+#[allow(dead_code)]
+pub const BASIC_BUTTON_SELECTED_BACKGROUND_COLOR: Color = Color::srgb(0.15, 0.15, 0.15);
+pub const BASIC_BUTTON_SELECTED_BORDER_COLOR: Color = Color::srgb(0.8, 0.8, 0.8);
+#[allow(dead_code)]
 pub const BASIC_BUTTON_SELECTED_TEXT_COLOR: Color = TEXT_LIGHT;
 
 pub const CELL_BUTTON_BORDER_COLOR: Color = BASIC_BUTTON_BORDER_COLOR;
 pub const CELL_BUTTON_HOVER_BORDER_COLOR: Color = BASIC_BUTTON_HOVER_BORDER_COLOR;
 pub const CELL_BUTTON_SELECTED_BORDER_COLOR: Color = BASIC_BUTTON_SELECTED_BORDER_COLOR;
 
+#[allow(dead_code)]
 pub const CELL_BUTTON_TEXT_COLOR: Color = TEXT_DIMM;
 
 pub const SECTION_PADDING: UiRect = UiRect::all(Val::Px(15.));
@@ -122,7 +126,7 @@ pub const SLIDER_BUTTON_BORDER: f32 = 3.;
 
 pub const SLIDER_SIZE_MUL: i32 = 4;
 
-pub const SLIDER_BUTTON_COLOR: Color = Color::rgb(0.35, 0.35, 0.35);
+pub const SLIDER_BUTTON_COLOR: Color = Color::srgb(0.35, 0.35, 0.35);
 
 pub fn get_cell_type_buttons_config() -> Vec<CellTypeButtonConfig>
 {

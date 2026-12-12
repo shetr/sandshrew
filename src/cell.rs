@@ -25,6 +25,7 @@ pub const CELL_FLUID_SLIDE_BITS: u16 = CELL_FLUID_SLIDE_BIT | CELL_FLUID_SLIDE_D
 pub const CELL_POWDER_STUCK_BIT: u16 = 0x2;
 pub const CELL_ON_FIRE_BIT: u16 = 0x100;
 pub const CELL_TIMER_BITS: u16 = 0xFF;
+#[allow(dead_code)]
 pub const CELL_MAX_TIMER: u16 = CELL_TIMER_BITS;
 
 pub type MoveUpdateBits = u16;
@@ -166,7 +167,7 @@ impl Cell {
     }
 
     pub fn gen_fluid_slide_dir(&mut self) {
-        let dir = rand::thread_rng().gen_range(0..2);
+        let dir = rand::rng().random_range(0..2);
         let fluid_slide = CELL_FLUID_SLIDE_BIT | (dir * CELL_FLUID_SLIDE_DIR_BIT);
         self.custom_data = fluid_slide | (self.custom_data & !CELL_FLUID_SLIDE_BITS)
     }
@@ -244,10 +245,10 @@ impl CellTypeProperties {
     {
         match self.rand_color_pattern {
             RandColorPattern::None => {
-                ((rand::thread_rng().gen::<i8>() as f32) * self.color_rand_radius) as i8
+                ((rand::rng().random::<i8>() as f32) * self.color_rand_radius) as i8
             },
             RandColorPattern::Stretched { amount, use_x, orig_prob } => {
-                let pos = if rand::thread_rng().gen_bool(orig_prob as f64) {
+                let pos = if rand::rng().random_bool(orig_prob as f64) {
                     pos
                 } else {
                     if use_x {
