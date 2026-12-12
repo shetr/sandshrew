@@ -227,13 +227,17 @@ fn interleave_u32(pos: UVec2) -> u32
 fn block_cipher_tea(mut v0: u32, mut v1: u32) -> UVec2
 {
     let iterations: u32 = 16;
-    let mut sum = 0;
+    let mut sum: u32 = 0;
     const DELTA: u32 = 0x9e3779b9;
     const K: [u32; 4] = [0xa341316c, 0xc8013ea4, 0xad90777d, 0x7e95761e ];
     for _ in 0..iterations {
-        sum += DELTA;
-        v0 += ((v1 << 4) + K[0]) ^ (v1 + sum) ^ ((v1 >> 5) + K[1]);
-        v1 += ((v0 << 4) + K[2]) ^ (v0 + sum) ^ ((v0 >> 5) + K[3]);
+        sum = sum.wrapping_add(DELTA);
+        v0 = v0.wrapping_add(
+            (v1 << 4).wrapping_add(K[0]) ^ v1.wrapping_add(sum) ^ (v1 >> 5).wrapping_add(K[1])
+        );
+        v1 = v1.wrapping_add(
+            (v0 << 4).wrapping_add(K[2]) ^ v0.wrapping_add(sum) ^ (v0 >> 5).wrapping_add(K[3])
+        );
     }
     return UVec2::new(v0, v1);
 }
@@ -245,7 +249,7 @@ pub fn rand_from_pos_u32(pos: UVec2) -> u32
 
 pub fn rand_from_pos_i8(pos: UVec2) -> i8
 {
-    (rand_from_pos_u32(pos) % 256 - 128) as i8
+    ((rand_from_pos_u32(pos) % 256) as i32 - 128) as i8
 }
 
 // we suppose that there is only one intersection and l_pos1 and l_pos2 are not equal
