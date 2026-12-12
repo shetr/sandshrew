@@ -1,7 +1,7 @@
 
 use bevy::{diagnostic::{DiagnosticsStore, FrameTimeDiagnosticsPlugin}, input::mouse::MouseWheel, prelude::*, tasks::block_on, ui::RelativeCursorPosition};
 
-use crate::{cell::CellType, color_settings::ColorSettings, input::*, ui::*, utils::clamp, FpsDisplayTimer, GameGlobals};
+use crate::{cell::CellType, ui::*, utils::clamp, FpsDisplayTimer, GameGlobals};
 
 use rfd::AsyncFileDialog;
 
@@ -146,7 +146,7 @@ pub fn brush_type_button_interactions(
 ) {
     let mut globals = globals_query.single_mut();
     for (interaction, mut border_color, brush_type) in &mut interaction_query {
-        let basic_tint: Color = LinearRgba::from_vec4(
+        let _basic_tint: Color = LinearRgba::from_vec4(
             BASIC_BUTTON_BACKGROUND_COLOR.to_linear().to_vec4() / BASIC_BUTTON_HOVER_BACKGROUND_COLOR.to_linear().to_vec4()
         ).into();
         match *interaction {
@@ -199,7 +199,7 @@ pub fn color_pallete_button_interactions(
     >
 ) {
     let mut globals = globals_query.single_mut();
-    for (interaction, mut bg_color, mut border_color, palette_button) in &mut interaction_query {
+    for (interaction, _bg_color, mut border_color, palette_button) in &mut interaction_query {
         match *interaction {
             Interaction::Pressed => {
                 border_color.0 = BASIC_BUTTON_SELECTED_BORDER_COLOR;

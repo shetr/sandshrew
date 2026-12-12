@@ -1,6 +1,4 @@
 use bevy::color::palettes::css::GOLD;
-use bevy::render::globals;
-use bevy::ui::widget::NodeImageMode;
 use bevy::{prelude::*, ui::RelativeCursorPosition};
 use enum_map::{Enum, EnumMap};
 
@@ -383,8 +381,8 @@ fn simulation_control(
 fn stop_start_button(
     parent: &mut ChildBuilder,
     asset_server: &Res<AssetServer>,
-    globals: &GameGlobals,
-    images: &mut ResMut<Assets<Image>>,
+    _globals: &GameGlobals,
+    _images: &mut ResMut<Assets<Image>>,
 ) {
     parent.spawn(( 
         Button,
@@ -478,13 +476,13 @@ fn brush_type(
 
 fn add_brush_type_button(
     parent: &mut ChildBuilder,
-    asset_server: &Res<AssetServer>,
+    _asset_server: &Res<AssetServer>,
     images: &mut ResMut<Assets<Image>>,
     brush_type: BrushType,
 ) {
     let img = brush_icon(brush_type, SQUARE_BUTTON_SIZE / 2 - (BUTTON_BORDER_SIZE as u32));
     let img_handle = images.add(img);
-    let basic_tint: Color = LinearRgba::from_vec4(
+    let _basic_tint: Color = LinearRgba::from_vec4(
         BASIC_BUTTON_BACKGROUND_COLOR.to_linear().to_vec4() / BASIC_BUTTON_HOVER_BACKGROUND_COLOR.to_linear().to_vec4()
     ).into();
     parent.spawn((
@@ -551,7 +549,7 @@ fn brush_size(
 
 fn brush_size_slider(
     parent: &mut ChildBuilder,
-    asset_server: &Res<AssetServer>,
+    _asset_server: &Res<AssetServer>,
     globals: &GameGlobals,
 ) {
     let button_offset = SLIDER_BUTTON_SIZE + SLIDER_BUTTON_BORDER * 2. + SLIDER_PADDING * 2.;
@@ -676,7 +674,7 @@ fn color_palette_selection(
 
 fn add_color_palette_button(
     parent: &mut ChildBuilder,
-    asset_server: &Res<AssetServer>,
+    _asset_server: &Res<AssetServer>,
     globals: &GameGlobals,
     images: &mut ResMut<Assets<Image>>,
     palette_num: usize,

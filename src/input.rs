@@ -1,6 +1,6 @@
-use bevy::{input::{mouse::MouseWheel, touch::Touch}, math::*, prelude::*, ui::RelativeCursorPosition, window::{PrimaryWindow, Window}};
+use bevy::{input::touch::Touch, math::*, prelude::*, ui::RelativeCursorPosition, window::{PrimaryWindow, Window}};
 
-use crate::{cell::CellType, ui::{BrushSizeText, BrushType, DrawingCanvas}, utils::*, GameGlobals};
+use crate::{cell::CellType, ui::{BrushType, DrawingCanvas}, GameGlobals};
 
 pub fn get_out_img_cursor_pos(relative_cursor_position: &RelativeCursorPosition, globals: &GameGlobals) -> Option<IVec2>
 {

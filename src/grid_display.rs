@@ -65,7 +65,7 @@ impl GridDisplay {
         }
     }
 
-    pub fn set_brush_color(&self, cells: &Vector2D<Cell>, iv: IVec2, out_image: &mut Image, color: Vec3, a: f32)
+    pub fn set_brush_color(&self, cells: &Vector2D<Cell>, iv: IVec2, out_image: &mut Image, _color: Vec3, _a: f32)
     {
         let i = 4 * cells.vec_to_index(iv);
         let in_color: Color = LinearRgba::from_u8_array_no_alpha([

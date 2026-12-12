@@ -1,16 +1,12 @@
-use core::fmt;
-use std::borrow::BorrowMut;
 
 // TODO: time not supported for wasm, find som alternative
 //use std::time::{Duration, Instant};
 use bevy::{
-    asset::{AssetPath, LoadState}, color::palettes::css::PURPLE, diagnostic::{DiagnosticsStore, FrameTimeDiagnosticsPlugin, LogDiagnosticsPlugin}, input::{mouse::MouseWheel, touch::Touch}, log::tracing_subscriber::field::display, prelude::*, reflect::TypePath, render::{
+    diagnostic::FrameTimeDiagnosticsPlugin, prelude::*, render::{
         render_asset::RenderAssetUsages,
         render_resource::{
             self,
-            AsBindGroup,
             Extent3d,
-            ShaderRef,
             TextureDimension
         },
         RenderPlugin,
@@ -19,11 +15,7 @@ use bevy::{
         image::{
             ImageSampler,
             ImageSamplerDescriptor
-        }, sprite::{
-            Material2d,
-            Material2dPlugin,
-            MaterialMesh2dBundle
-        }, ui::RelativeCursorPosition, utils::hashbrown::Equivalent, window::PrimaryWindow, winit::WinitWindows
+        }, ui::RelativeCursorPosition, winit::WinitWindows
 };
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -31,12 +23,11 @@ use bevy::render::settings::Backends;
 #[cfg(not(target_arch = "wasm32"))]
 use winit::{window::Icon};
 
-use crate::{color_settings::*, grid_config::*, input::*, ui::*, ui_control::*, utils::*};
+use crate::{color_settings::*, grid_config::*, input::*, ui::*, ui_control::*};
 use crate::cell::*;
 use crate::cell_grid::*;
 use crate::grid_display::*;
 
-use enum_map::{enum_map, EnumMap};
 
 pub fn run_sandshrew_app() {
     let mut wgpu_settings = WgpuSettings::default();
@@ -53,7 +44,7 @@ pub fn run_sandshrew_app() {
                     primary_window: Some(Window {
                         title: "Sandshrew".into(),
                         name: Some("sandshrew.app".into()),
-                        resolution: (1600.0 , 860.0).into(),
+                        resolution: (1600.0_f32 , 860.0).into(),
                         ..default()
                     }),
                     ..default()
