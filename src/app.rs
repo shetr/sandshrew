@@ -12,7 +12,10 @@ use bevy::{
             Extent3d,
             ShaderRef,
             TextureDimension
-        }},
+        },
+        RenderPlugin,
+        settings::WgpuSettings,
+    },
         image::{
             ImageSampler,
             ImageSamplerDescriptor
@@ -24,6 +27,8 @@ use bevy::{
 };
 
 #[cfg(not(target_arch = "wasm32"))]
+use bevy::render::settings::Backends;
+#[cfg(not(target_arch = "wasm32"))]
 use winit::{window::Icon};
 
 use crate::{color_settings::*, grid_config::*, input::*, ui::*, ui_control::*, utils::*};
@@ -34,17 +39,29 @@ use crate::grid_display::*;
 use enum_map::{enum_map, EnumMap};
 
 pub fn run_sandshrew_app() {
+    let mut wgpu_settings = WgpuSettings::default();
+    #[cfg(not(target_arch = "wasm32"))]
+    if std::env::var_os("WGPU_BACKEND").is_none() {
+        // Avoid initializing the WGL/OpenGL backend on Windows (e.g. AMD atio6axx.dll crashes).
+        wgpu_settings.backends = Some(Backends::PRIMARY);
+    }
+
     App::new()
         .add_plugins((
-            DefaultPlugins.set(WindowPlugin {
-                primary_window: Some(Window {
-                    title: "Sandshrew".into(),
-                    name: Some("sandshrew.app".into()),
-                    resolution: (1600.0 , 860.0).into(),
+            DefaultPlugins
+                .set(WindowPlugin {
+                    primary_window: Some(Window {
+                        title: "Sandshrew".into(),
+                        name: Some("sandshrew.app".into()),
+                        resolution: (1600.0 , 860.0).into(),
+                        ..default()
+                    }),
+                    ..default()
+                })
+                .set(RenderPlugin {
+                    render_creation: wgpu_settings.into(),
                     ..default()
                 }),
-                ..default()
-            }),
             // uncomment to diagnose FPS
             FrameTimeDiagnosticsPlugin::default(),
             //LogDiagnosticsPlugin::default(),
