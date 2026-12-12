@@ -792,6 +792,7 @@ fn top_gass_leak_button(
     });
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 fn save_and_load_buttons(
     parent: &mut ChildBuilder,
     asset_server: &Res<AssetServer>,

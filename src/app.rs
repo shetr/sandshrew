@@ -15,11 +15,11 @@ use bevy::{
         image::{
             ImageSampler,
             ImageSamplerDescriptor
-        }, ui::RelativeCursorPosition, winit::WinitWindows
+        }, ui::RelativeCursorPosition
 };
 
 #[cfg(not(target_arch = "wasm32"))]
-use bevy::render::settings::Backends;
+use bevy::{render::settings::Backends, winit::WinitWindows};
 #[cfg(not(target_arch = "wasm32"))]
 use winit::{window::Icon};
 
@@ -30,12 +30,24 @@ use crate::grid_display::*;
 
 
 pub fn run_sandshrew_app() {
-    let mut wgpu_settings = WgpuSettings::default();
-    #[cfg(not(target_arch = "wasm32"))]
-    if std::env::var_os("WGPU_BACKEND").is_none() {
-        // Avoid initializing the WGL/OpenGL backend on Windows (e.g. AMD atio6axx.dll crashes).
-        wgpu_settings.backends = Some(Backends::PRIMARY);
-    }
+    let wgpu_settings = {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            if std::env::var_os("WGPU_BACKEND").is_none() {
+                // Avoid initializing the WGL/OpenGL backend on Windows (e.g. AMD atio6axx.dll crashes).
+                WgpuSettings {
+                    backends: Some(Backends::PRIMARY),
+                    ..default()
+                }
+            } else {
+                WgpuSettings::default()
+            }
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            WgpuSettings::default()
+        }
+    };
 
     App::new()
         .add_plugins((
@@ -117,6 +129,7 @@ pub struct FpsDisplayTimer {
     pub timer: Timer,
 }
 
+#[cfg(not(target_arch = "wasm32"))]
 #[derive(Resource)]
 struct IconImage {
     handle: Handle<Image>,
@@ -130,9 +143,12 @@ fn setup(
 ) {
     // let render_texture: Handle<Image> = asset_server.load("textures/green_tex.png");
     
-    let icon_handle: Handle<Image> = asset_server.load("sandshrew.png");
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let icon_handle: Handle<Image> = asset_server.load("sandshrew.png");
 
-    commands.insert_resource(IconImage {handle: icon_handle});
+        commands.insert_resource(IconImage {handle: icon_handle});
+    }
 
     #[cfg(debug_assertions)]
     let img_size = 128u32;
