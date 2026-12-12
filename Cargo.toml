@@ -11,6 +11,9 @@ winit = "0.30.8"
 rfd = "0.15.2"
 image = "0.25.5"
 
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.3", features = ["wasm_js"] }
+
 # Enable a small amount of optimization in debug mode
 # [profile.dev]
 # opt-level = 1
